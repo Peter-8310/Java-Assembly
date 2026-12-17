@@ -1,0 +1,4 @@
+INIT r1 2;
+INIT r2 3;
+ADD r1 r2 r3;
+HALT;
