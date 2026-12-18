@@ -4,7 +4,6 @@ import Memory.Register;
 
 public class RegisterFile {
     private final Register[] registers;
-    private final int nRegisters;
 
     private boolean writeEnable;
     private int writeAddress;
@@ -17,7 +16,6 @@ public class RegisterFile {
         if (nRegisters <= 0) {
             throw new IllegalArgumentException("Number of registers must be positive.");
         }
-        this.nRegisters = nRegisters;
         this.registers = new Register[nRegisters];
         for (int i = 0; i < nRegisters; i++) {
             this.registers[i] = new Register();
@@ -25,18 +23,18 @@ public class RegisterFile {
         this.writeEnable = false;
     }
 
-    public void setReadAddress1(int readAddress1) {
-        validateAddress(readAddress1);
-        this.readAddress1 = readAddress1;
+    public void setReadAddress1(int registerAddress) {
+        validateAddress(registerAddress);
+        this.readAddress1 = registerAddress;
     }
 
     public int getReadData1() {
         return registers[readAddress1].getValue();
     }
 
-    public void setReadAddress2(int readAddress2) {
-        validateAddress(readAddress2);
-        this.readAddress2 = readAddress2;
+    public void setReadAddress2(int registerAddress) {
+        validateAddress(registerAddress);
+        this.readAddress2 = registerAddress;
     }
 
     public int getReadData2() {
@@ -47,9 +45,9 @@ public class RegisterFile {
         this.writeEnable = value;
     }
 
-    public void setWriteAddress(int writeAddress) {
-        validateAddress(writeAddress);
-        this.writeAddress = writeAddress;
+    public void setWriteAddress(int registerAddress) {
+        validateAddress(registerAddress);
+        this.writeAddress = registerAddress;
     }
 
     public void setDataIn(int dataIn) {
@@ -66,7 +64,7 @@ public class RegisterFile {
     }
 
     private void validateAddress(int address) {
-        if (address < 0 || address >= nRegisters) {
+        if (address < 0 || address >= registers.length){
             throw new IllegalArgumentException("Invalid register address: " + address);
         }
     }

@@ -12,7 +12,7 @@ public class DataMovementInstruction extends Instruction{
 
     public DataMovementInstruction(MemoryInstructionSet instruction, Register registerFrom, Register registerTo){
         switch (instruction) {
-            case INIT ->  throw new IllegalArgumentException("INIT is not valid for register-to-register operations");
+            case INIT ->  throw new IllegalArgumentException("Data fault: INIT is not valid for register-to-register operations");
             default -> {
                 this.instruction = instruction;
                 this.registerFrom = registerFrom;
@@ -28,7 +28,7 @@ public class DataMovementInstruction extends Instruction{
                 this.registerInputValue = registerInputValue;
                 this.registerTo = registerTo;
             }
-            default -> throw new IllegalArgumentException(instruction.toString() + " is not a valid register-to register operation");
+            default -> throw new IllegalArgumentException("Data fault: " + instruction.toString() + " is not a valid register-to register operation");
         }
     }
 

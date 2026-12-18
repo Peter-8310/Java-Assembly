@@ -28,8 +28,18 @@ public class ArithmeticLogicUnit {
             case ADD -> a + b;
             case SUB -> a - b;
             case MUL -> a * b;
-            case DIV -> (b == 0) ? 0 : a / b;
-            case MOD -> (b == 0) ? 0 : a % b;
+            case DIV -> { 
+                if (b == 0){
+                    throw new ArithmeticException("Arithmetic fault: division by 0");
+                }
+                yield a / b;
+            }
+            case MOD -> {
+                if (b == 0){
+                    throw new ArithmeticException("Arithmetic fault: modulo division by 0");
+                }
+                yield a % b;
+            }
             case AND -> a & b;
             case OR -> a | b;
             case NAND -> ~(a & b);
@@ -64,9 +74,8 @@ public class ArithmeticLogicUnit {
                 carryFlag = false;
             }
             case DIV -> {
-                if (a == Integer.MIN_VALUE && b == -1) {
-                    overflowFlag = true;
-                }
+                carryFlag = false;
+                overflowFlag = (a == Integer.MIN_VALUE && b == -1);
             }
             default -> {
                 carryFlag = false;
