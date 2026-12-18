@@ -3,95 +3,103 @@ package Components;
 public class ArithmeticLogicUnit {
     private int a;
     private int b;
-
     private int out;
-
     private boolean zeroFlag;
     private boolean carryFlag;
     private boolean negativeFlag;
     private boolean overflowFlag;
-
     private Operator operator;
 
     public ArithmeticLogicUnit() {
         a = 0;
         b = 0;
         out = 0;
-
+        operator = Operator.ADD;
         zeroFlag = true;
         carryFlag = false;
         negativeFlag = false;
         overflowFlag = false;
     }
-    
+
     private int execute() {
+        if (operator == null) return 0;
+
         int val = switch (operator) {
-            case Operator.ADD -> a + b;
-            case Operator.SUB -> a - b;
-            case Operator.MUL -> a * b;
-            case Operator.DIV -> a / b;
-            case Operator.MOD -> a % b;
-            case Operator.AND -> a & b;
-            case Operator.OR -> a | b;
-            case Operator.NAND -> ~(a & b);
-            case Operator.NOR -> ~(a | b);
-            case Operator.XOR -> a ^ b;
+            case ADD -> a + b;
+            case SUB -> a - b;
+            case MUL -> a * b;
+            case DIV -> (b == 0) ? 0 : a / b;
+            case MOD -> (b == 0) ? 0 : a % b;
+            case AND -> a & b;
+            case OR -> a | b;
+            case NAND -> ~(a & b);
+            case NOR -> ~(a | b);
+            case XOR -> a ^ b;
         };
+
         setFlags(val);
+        
         return val;
     }
 
-    private void setFlags(int val){
-        //0x80000000 is the hexadeicimal for the number (1 << 32) - 1 rightshifted 32 times
+    private void setFlags(int val) {
+        // 0x80000000 is (1 << 31), isolating the 32-bit sign bit
+        // 0xFFFFFFFF is the unsigned -1 (0b11111111111111111111111111111111) as a long to avoid integer overflow
         zeroFlag = (val == 0);
-        negativeFlag = ((val & 0x80000000)!=0);
+        negativeFlag = ((val & 0x80000000) != 0);
 
-        
-
-        switch (operator){
-            case Operator.ADD -> {
+        switch (operator) {
+            case ADD -> {
                 overflowFlag = ((~(a ^ b) & (a ^ val) & 0x80000000) != 0);
-                
-                long sum = (long)a + (long)b;
-                carryFlag = ((sum)>>>32)!=0;
-
-            } case Operator.SUB -> {
-                overflowFlag = Integer.compareUnsigned(a, b) < 0;
-
-                long sum = (long)a + (long)b;
-                carryFlag = ((sum)>>>32)!=0;
-
-            } case Operator.MUL -> {
-                long prod = (long)a + (long)b;
-                overflowFlag = (prod^(prod>>>32))!=0;
-            } default ->{
+                long unsignedSum = (a & 0xFFFFFFFFL) + (b & 0xFFFFFFFFL);
+                carryFlag = (unsignedSum >>> 32) != 0;
+            }
+            case SUB -> {
+                overflowFlag = (((a ^ b) & (a ^ val) & 0x80000000) != 0);
+                carryFlag = Integer.compareUnsigned(a, b) < 0;
+            }
+            case MUL -> {
+                long prod = (long) a * (long) b;
+                overflowFlag = ((int) prod != prod);
+                carryFlag = false;
+            }
+            case DIV -> {
+                if (a == Integer.MIN_VALUE && b == -1) {
+                    overflowFlag = true;
+                }
+            }
+            default -> {
                 carryFlag = false;
                 overflowFlag = false;
             }
-
         }
     }
 
-    public int getOutput(){
+    public int getOutput() {
         return out;
     }
 
-    public boolean getFlag(Flag flag){
-        return switch(flag){
-            case Flag.ZERO -> zeroFlag;
-            case Flag.CARRY -> carryFlag;
-            case Flag.NEGATIVE -> negativeFlag;
-            case Flag.OVERFLOW -> overflowFlag;
+    public boolean getFlag(Flag flag) {
+        return switch (flag) {
+            case ZERO -> zeroFlag;
+            case CARRY -> carryFlag;
+            case NEGATIVE -> negativeFlag;
+            case OVERFLOW -> overflowFlag;
         };
     }
 
-    public void setA(int val){
+    public void setA(int val) {
         a = val;
         out = execute();
     }
 
-    public void setB(int val){
+    public void setB(int val) {
         b = val;
+        out = execute();
+    }
+
+    public void setOperator(Operator op) {
+        this.operator = op;
         out = execute();
     }
 }

@@ -5,8 +5,8 @@ public class InstructionMemory {
     private int address;
     private Instruction[] instructions;
 
-    public InstructionMemory(int address) {
-        this.address = address;
+    public InstructionMemory(int startAddress) {
+        this.address = startAddress;
     }
 
     public void setAddress(int address){

@@ -5,6 +5,7 @@ import Components.Operator;
 public class ArithmeticInstruction extends Instruction {
 
     private final Operator operator;
+
     private final int a;
     private final int b;
 

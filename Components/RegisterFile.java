@@ -1,51 +1,73 @@
 package Components;
+
 import Memory.Register;
 
 public class RegisterFile {
-    private Register[] registers;
-    private boolean writeEnable;
-
-    private int writeAdress;
-    private int dataIn;
-
+    private final Register[] registers;
     private final int nRegisters;
 
-    public RegisterFile(int nRegisters){
+    private boolean writeEnable;
+    private int writeAddress;
+    private int dataIn;
+
+    private int readAddress1;
+    private int readAddress2;
+
+    public RegisterFile(int nRegisters) {
         if (nRegisters <= 0) {
             throw new IllegalArgumentException("Number of registers must be positive.");
         }
         this.nRegisters = nRegisters;
-        registers = new Register[nRegisters];
-        for (int i = 0; i < nRegisters; i++){
-            registers[i] = new Register();
+        this.registers = new Register[nRegisters];
+        for (int i = 0; i < nRegisters; i++) {
+            this.registers[i] = new Register();
         }
-        writeEnable = false;
+        this.writeEnable = false;
     }
 
-    public void setWriteEnable(boolean value){
-        writeEnable = value;
+    public void setReadAddress1(int readAddress1) {
+        validateAddress(readAddress1);
+        this.readAddress1 = readAddress1;
     }
 
-    public int getRegisterValue(int registerAddress){
-        if (registerAddress < 0 || registerAddress >= nRegisters){
-            throw new IllegalArgumentException("Invalid register address: " + registerAddress);
-        }
-        return registers[registerAddress].getValue();
+    public int getReadData1() {
+        return registers[readAddress1].getValue();
     }
 
-    public void write(int registerAddress, int data){
-        if (registerAddress < 0 || registerAddress >= nRegisters){
-            throw new IllegalArgumentException("Invalid register address: " + registerAddress);
-        }
-        writeAdress = registerAddress;
-        dataIn = data;
+    public void setReadAddress2(int readAddress2) {
+        validateAddress(readAddress2);
+        this.readAddress2 = readAddress2;
     }
-    public void clock(){
-        if (writeEnable){
-            registers[writeAdress].setWriteEnable(true);
-            registers[writeAdress].setDataIn(dataIn);
-            registers[writeAdress].clock();
-            registers[writeAdress].setWriteEnable(false);
+
+    public int getReadData2() {
+        return registers[readAddress2].getValue();
+    }
+
+    public void setWriteEnable(boolean value) {
+        this.writeEnable = value;
+    }
+
+    public void setWriteAddress(int writeAddress) {
+        validateAddress(writeAddress);
+        this.writeAddress = writeAddress;
+    }
+
+    public void setDataIn(int dataIn) {
+        this.dataIn = dataIn;
+    }
+
+    public void clock() {
+        if (writeEnable) {
+            registers[writeAddress].setWriteEnable(true);
+            registers[writeAddress].setDataIn(dataIn);
+            registers[writeAddress].clock();
+            registers[writeAddress].setWriteEnable(false);
+        }
+    }
+
+    private void validateAddress(int address) {
+        if (address < 0 || address >= nRegisters) {
+            throw new IllegalArgumentException("Invalid register address: " + address);
         }
     }
 }
