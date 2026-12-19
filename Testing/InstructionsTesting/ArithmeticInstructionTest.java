@@ -1,4 +1,4 @@
-package Testing;
+package Testing.InstructionsTesting;
 
 import Components.ArithmeticLogicUnit;
 import Components.DataMemory;
@@ -15,25 +15,25 @@ public class ArithmeticInstructionTest {
 
     public static void main(String[] args) {
         log("Testing: ADD");
-        test(new ArithmeticInstruction(Components.Operator.ADD, 0, 1, 2), 0, 1, 12, 5, 2, 17);
-        test(new ArithmeticInstruction(Components.Operator.ADD, 0, 1, 2), 0, 1,
+        test(new ArithmeticInstruction(Misc.Operator.ADD, 0, 1, 2), 0, 1, 12, 5, 2, 17);
+        test(new ArithmeticInstruction(Misc.Operator.ADD, 0, 1, 2), 0, 1,
                 Integer.MAX_VALUE, 1, 2, Integer.MIN_VALUE);
 
         log("Testing: SUB");
-        test(new ArithmeticInstruction(Components.Operator.SUB, 0, 1, 2), 0, 1, 12, 5, 2, 7);
-        test(new ArithmeticInstruction(Components.Operator.SUB, 0, 1, 2), 0, 1, 0, 1, 2, -1);
+        test(new ArithmeticInstruction(Misc.Operator.SUB, 0, 1, 2), 0, 1, 12, 5, 2, 7);
+        test(new ArithmeticInstruction(Misc.Operator.SUB, 0, 1, 2), 0, 1, 0, 1, 2, -1);
 
         log("Testing: MUL, DIV, and MOD");
-        test(new ArithmeticInstruction(Components.Operator.MUL, 0, 1, 2), 0, 1, -7, 6, 2, -42);
-        test(new ArithmeticInstruction(Components.Operator.DIV, 0, 1, 2), 0, 1, 21, 3, 2, 7);
-        test(new ArithmeticInstruction(Components.Operator.MOD, 0, 1, 2), 0, 1, 17, 5, 2, 2);
+        test(new ArithmeticInstruction(Misc.Operator.MUL, 0, 1, 2), 0, 1, -7, 6, 2, -42);
+        test(new ArithmeticInstruction(Misc.Operator.DIV, 0, 1, 2), 0, 1, 21, 3, 2, 7);
+        test(new ArithmeticInstruction(Misc.Operator.MOD, 0, 1, 2), 0, 1, 17, 5, 2, 2);
 
         log("Testing: bitwise operations");
-        test(new ArithmeticInstruction(Components.Operator.AND, 0, 1, 2), 0, 1, 0xF0, 0xCC, 2, 0xC0);
-        test(new ArithmeticInstruction(Components.Operator.OR, 0, 1, 2), 0, 1, 0xF0, 0x0C, 2, 0xFC);
-        test(new ArithmeticInstruction(Components.Operator.NAND, 0, 1, 2), 0, 1, 0, 0, 2, -1);
-        test(new ArithmeticInstruction(Components.Operator.NOR, 0, 1, 2), 0, 1, 0, 0, 2, -1);
-        test(new ArithmeticInstruction(Components.Operator.XOR, 0, 1, 2), 0, 1, 0xAA, 0x55, 2, 0xFF);
+        test(new ArithmeticInstruction(Misc.Operator.AND, 0, 1, 2), 0, 1, 0xF0, 0xCC, 2, 0xC0);
+        test(new ArithmeticInstruction(Misc.Operator.OR, 0, 1, 2), 0, 1, 0xF0, 0x0C, 2, 0xFC);
+        test(new ArithmeticInstruction(Misc.Operator.NAND, 0, 1, 2), 0, 1, 0, 0, 2, -1);
+        test(new ArithmeticInstruction(Misc.Operator.NOR, 0, 1, 2), 0, 1, 0, 0, 2, -1);
+        test(new ArithmeticInstruction(Misc.Operator.XOR, 0, 1, 2), 0, 1, 0xAA, 0x55, 2, 0xFF);
 
         log("All arithmetic instruction tests passed (" + checks + " checks).");
     }

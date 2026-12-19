@@ -1,5 +1,8 @@
 package Components;
 
+import Misc.Flag;
+import Misc.Operator;
+
 public class ArithmeticLogicUnit {
     private int a;
     private int b;

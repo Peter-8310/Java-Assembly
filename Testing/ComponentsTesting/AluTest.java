@@ -1,8 +1,8 @@
-package Testing;
+package Testing.ComponentsTesting;
 
 import Components.ArithmeticLogicUnit;
-import Components.Flag;
-import Components.Operator;
+import Misc.Flag;
+import Misc.Operator;
 
 public class AluTest {
     private static int checks;

@@ -1,16 +1,17 @@
-package Testing;
+package Testing.ComponentsTesting;
 
 import Components.RegisterFile;
 
 public class RegisterFileTest {
     private static int checks;
+    private static final RegisterFile registers = new RegisterFile(3);
 
     public static void main(String[] args) {
         log("Testing: Constructor validation");
         expectIllegalArgument(() -> new RegisterFile(0), "zero register count");
         expectIllegalArgument(() -> new RegisterFile(-1), "negative register count");
 
-        RegisterFile registers = new RegisterFile(3);
+        
         int initial0 = readRegister(registers, 0);
         int initial1 = readRegister(registers, 1);
         int initial2 = readRegister(registers, 2);

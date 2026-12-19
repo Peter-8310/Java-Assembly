@@ -20,13 +20,15 @@ public final class ProgramCounter{
     }
 
     public int fetchAndIncrement() { 
-        int currentAddress = this.address.getValue();
+        int currentAddress = getAddress();
         addressIn = currentAddress + 1;
         return currentAddress;
     }
 
     public void clock() {
         this.address.setDataIn(this.addressIn);
+        this.address.setWriteEnable(true);
         this.address.clock();
+        this.address.setWriteEnable(false);
     }
 }

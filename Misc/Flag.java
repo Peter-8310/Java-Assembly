@@ -1,4 +1,4 @@
-package Components;
+package Misc;
 
 public enum Flag {
     ZERO,

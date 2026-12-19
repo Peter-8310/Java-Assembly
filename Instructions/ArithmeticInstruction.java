@@ -2,8 +2,8 @@ package Instructions;
 
 import Components.ArithmeticLogicUnit;
 import Components.DataMemory;
-import Components.Operator;
 import Components.RegisterFile;
+import Misc.Operator;
 
 public class ArithmeticInstruction extends Instruction {
 
@@ -44,7 +44,7 @@ public class ArithmeticInstruction extends Instruction {
 
     @Override
     public String toString() {
-        return "ArithmeticInstruction("+ operator.toString() +", addrA:" + addressA + ", addrB:"+ addressB + ")";
+        return "ArithmeticInstruction("+ operator.toString() +", addrA:" + addressA + ", addrB:"+ addressB + ", addrOut:"+ outputAddress + ")";
     }
 
 }

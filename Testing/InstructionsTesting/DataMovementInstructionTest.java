@@ -1,4 +1,4 @@
-package Testing;
+package Testing.InstructionsTesting;
 
 import Components.DataMemory;
 import Components.RegisterFile;
