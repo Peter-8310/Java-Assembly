@@ -3,7 +3,7 @@ package Testing.InstructionsTesting;
 import Components.DataMemory;
 import Components.RegisterFile;
 import Instructions.DataMovementInstruction;
-import Memory.MemoryInstructionSet;
+import Misc.MemoryInstructionSet;
 
 public class DataMovementInstructionTest {
     private static int checks;

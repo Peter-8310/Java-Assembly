@@ -5,5 +5,8 @@ public enum ControlInstructionSet {
     JZ,
     JN,
     JC,
-    JO
+    JO,
+    CALL,
+    RET,
+    HALT
 }

@@ -5,7 +5,7 @@ import Components.DataMemory;
 import Components.RegisterFile;
 import Instructions.ArithmeticInstruction;
 import Instructions.DataMovementInstruction;
-import Memory.MemoryInstructionSet;
+import Misc.MemoryInstructionSet;
 
 public class ArithmeticInstructionTest {
     private static final ArithmeticLogicUnit alu = new ArithmeticLogicUnit();

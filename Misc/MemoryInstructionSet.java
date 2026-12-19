@@ -1,4 +1,4 @@
-package Memory;
+package Misc;
 
 public enum MemoryInstructionSet {
     LOAD,

@@ -3,7 +3,7 @@ package Instructions;
 import Components.ArithmeticLogicUnit;
 import Components.DataMemory;
 import Components.RegisterFile;
-import Memory.MemoryInstructionSet;
+import Misc.MemoryInstructionSet;
 
 public class DataMovementInstruction extends Instruction{
 
