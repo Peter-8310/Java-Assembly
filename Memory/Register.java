@@ -29,6 +29,7 @@ public class Register implements Clockable, Resetable{
     public void clock() {
          if (reset) {
             storedValue = 0;
+            reset = false;
         } else if (writeEnable) {
             storedValue = dataIn;
         }

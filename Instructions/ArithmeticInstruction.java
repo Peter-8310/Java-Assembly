@@ -1,29 +1,50 @@
 package Instructions;
 
+import Components.ArithmeticLogicUnit;
+import Components.DataMemory;
 import Components.Operator;
+import Components.RegisterFile;
 
 public class ArithmeticInstruction extends Instruction {
 
     private final Operator operator;
 
-    private final int a;
-    private final int b;
+    private final int addressA;
+    private final int addressB;
 
-    public ArithmeticInstruction(Operator operator, int operandA, int operandB) {
+    private final int outputAddress;
+
+    public ArithmeticInstruction(Operator operator, int registerAddressA, int registerAddressB, int outputAddress) {
         this.operator = operator;
-        a = operandA;
-        b = operandB;
+        addressA = registerAddressA;
+        addressB = registerAddressB;
+        this.outputAddress = outputAddress; 
     }
 
     @Override
-    public void execute(){
-    // Empty for now until the control unit is finalised
-    // TODO ControlUnit
+    public void execute(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile){
+        registerFile.setReadAddress1(addressA);
+        registerFile.setReadAddress2(addressB);
+
+        arithmeticLogicUnit.setOperator(operator);
+        arithmeticLogicUnit.setA(registerFile.getReadData1());
+        arithmeticLogicUnit.setB(registerFile.getReadData2());
+
+        registerFile.setWriteEnable(true);
+        registerFile.setWriteAddress(outputAddress);
+        registerFile.setDataIn(arithmeticLogicUnit.getOutput());
+        registerFile.clock();
+        registerFile.setWriteEnable(false);
+    }
+
+    @Override
+    public void execute(RegisterFile registerFile, DataMemory dataMemory) {
+        throw new UnsupportedOperationException("ArithmeticInstruction does not execute with data memory.");
     }
 
     @Override
     public String toString() {
-        return "ArithmeticInstruction("+ operator.toString() +", " + a + ", "+ b + ")";
+        return "ArithmeticInstruction("+ operator.toString() +", addrA:" + addressA + ", addrB:"+ addressB + ")";
     }
 
 }
