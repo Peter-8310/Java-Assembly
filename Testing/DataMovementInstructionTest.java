@@ -11,12 +11,11 @@ public class DataMovementInstructionTest {
     public static void main(String[] args) {
         log("Testing: All operation codes can be constructed");
         for (MemoryInstructionSet opCode : MemoryInstructionSet.values()) {
-            new DataMovementInstruction(opCode, 0, 1, 42); 
+            @SuppressWarnings("unused")
+            DataMovementInstruction instruction = new DataMovementInstruction(opCode, 0, 1, 42);
         }
         log("All operation codes constructed successfully");
-        expectIllegalArgument(
-                () -> new DataMovementInstruction(null, 0, 1, 42),
-                "null opcode");
+        expectIllegalArgument(() -> new DataMovementInstruction(null, 0, 1, 42),"null opcode");
 
         log("Testing: STORE writes memory and disables subsequent writes");
         RegisterFile registers = new RegisterFile(3);

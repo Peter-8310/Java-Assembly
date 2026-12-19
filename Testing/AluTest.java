@@ -61,9 +61,7 @@ public class AluTest {
         log("All ALU tests passed (" + checks + " checks).");
     }
 
-    private static void test(ArithmeticLogicUnit alu, Operator operator,
-            int a, int b, int output, boolean zero, boolean carry,
-            boolean negative, boolean overflow) {
+    private static void test(ArithmeticLogicUnit alu, Operator operator, int a, int b, int output, boolean zero, boolean carry, boolean negative, boolean overflow) {
         alu.setOperator(operator);
         alu.setA(a);
         alu.setB(b);
@@ -75,8 +73,7 @@ public class AluTest {
         check(operator + " overflow flag", alu.getFlag(Flag.OVERFLOW) == overflow);
     }
 
-    private static void test(ArithmeticLogicUnit alu, int output,
-            boolean zero, boolean carry, boolean negative, boolean overflow) {
+    private static void test(ArithmeticLogicUnit alu, int output, boolean zero, boolean carry, boolean negative, boolean overflow) {
         check("initial output", alu.getOutput() == output);
         check("initial zero flag", alu.getFlag(Flag.ZERO) == zero);
         check("initial carry flag", alu.getFlag(Flag.CARRY) == carry);
