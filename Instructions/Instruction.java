@@ -18,7 +18,7 @@ public abstract class Instruction{
 
     public abstract void execute(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile);
     public abstract void execute(RegisterFile registerFile, DataMemory dataMemory);
-    public abstract void execute(ProgramCounter programCounter, CallStack callStack);
+    public abstract void execute(ProgramCounter programCounter, CallStack callStack, ArithmeticLogicUnit ArithmeticLogicUnit);
 
     public static Instruction fromString(String line){
         return fromString(line, Collections.emptyMap());

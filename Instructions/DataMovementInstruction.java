@@ -83,7 +83,7 @@ public class DataMovementInstruction extends Instruction{
     }
 
     @Override
-    public void execute(ProgramCounter programCounter, CallStack callStack) {
+    public void execute(ProgramCounter programCounter, CallStack callStack, ArithmeticLogicUnit ArithmeticLogicUnit) {
         throw new UnsupportedOperationException("DataMovementInstruction does not execute with a program counter.");
     }
 
