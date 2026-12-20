@@ -1,20 +1,20 @@
 package Testing.ComponentsTesting;
 
 import Components.InstructionMemory;
+import InstructionSet.ArithmeticOperator;
+import InstructionSet.MemoryOperator;
 import Instructions.ArithmeticInstruction;
 import Instructions.DataMovementInstruction;
 import Instructions.Instruction;
-import Misc.MemoryInstructionSet;
-import Misc.Operator;
 import java.util.Random;
 
 public class InstructionMemoryTest {
     private static final Instruction[] INSTRUCTIONs = {
-        new DataMovementInstruction(MemoryInstructionSet.INIT, -1, 1, 2),
-        new DataMovementInstruction(MemoryInstructionSet.INIT, -1, 2, 5),
-        new DataMovementInstruction(MemoryInstructionSet.INIT, -1, 3, 5),
-        new DataMovementInstruction(MemoryInstructionSet.INIT, -1, 1, 5),
-        new ArithmeticInstruction(Operator.ADD, 1, 2, 3),
+        new DataMovementInstruction(MemoryOperator.INIT, -1, 1, 2),
+        new DataMovementInstruction(MemoryOperator.INIT, -1, 2, 5),
+        new DataMovementInstruction(MemoryOperator.INIT, -1, 3, 5),
+        new DataMovementInstruction(MemoryOperator.INIT, -1, 1, 5),
+        new ArithmeticInstruction(ArithmeticOperator.ADD, 1, 2, 3),
     };
     private static final InstructionMemory INSTRUCTION_MEMORY = new InstructionMemory(0);
 

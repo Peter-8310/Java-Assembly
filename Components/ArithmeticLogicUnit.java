@@ -1,7 +1,7 @@
 package Components;
 
+import InstructionSet.ArithmeticOperator;
 import Misc.Flag;
-import Misc.Operator;
 
 public class ArithmeticLogicUnit {
     private int a;
@@ -11,13 +11,13 @@ public class ArithmeticLogicUnit {
     private boolean carryFlag;
     private boolean negativeFlag;
     private boolean overflowFlag;
-    private Operator operator;
+    private ArithmeticOperator operator;
 
     public ArithmeticLogicUnit() {
         a = 0;
         b = 0;
         out = 0;
-        operator = Operator.ADD;
+        operator = ArithmeticOperator.ADD;
         zeroFlag = true;
         carryFlag = false;
         negativeFlag = false;
@@ -48,6 +48,8 @@ public class ArithmeticLogicUnit {
             case NAND -> ~(a & b);
             case NOR -> ~(a | b);
             case XOR -> a ^ b;
+            case RSHIFT -> a >>> b;
+            case LSHIFT -> a << b;
         };
 
         setFlags(val);
@@ -110,7 +112,7 @@ public class ArithmeticLogicUnit {
         out = execute();
     }
 
-    public void setOperator(Operator op) {
+    public void setOperator(ArithmeticOperator op) {
         this.operator = op;
         out = execute();
     }

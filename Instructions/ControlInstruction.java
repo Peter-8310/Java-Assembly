@@ -3,16 +3,16 @@ package Instructions;
 import Components.ArithmeticLogicUnit;
 import Components.DataMemory;
 import Components.RegisterFile;
-import ControlFlow.ControlInstructionSet;
+import InstructionSet.ControlOperator;
 
 public class ControlInstruction extends Instruction{
-    private final ControlInstructionSet instruction;
+    private final ControlOperator instruction;
 
     public ControlInstruction() {
-        this(ControlInstructionSet.HALT);
+        this(ControlOperator.HALT);
     }
 
-    public ControlInstruction(ControlInstructionSet instruction) {
+    public ControlInstruction(ControlOperator instruction) {
         if (instruction == null) {
             throw new IllegalArgumentException("Instruction cannot be null.");
         }

@@ -3,18 +3,18 @@ package Instructions;
 import Components.ArithmeticLogicUnit;
 import Components.DataMemory;
 import Components.RegisterFile;
-import Misc.Operator;
+import InstructionSet.ArithmeticOperator;
 
 public class ArithmeticInstruction extends Instruction {
 
-    private final Operator operator;
+    private final ArithmeticOperator operator;
 
     private final int addressA;
     private final int addressB;
 
     private final int outputAddress;
 
-    public ArithmeticInstruction(Operator operator, int registerAddressA, int registerAddressB, int outputAddress) {
+    public ArithmeticInstruction(ArithmeticOperator operator, int registerAddressA, int registerAddressB, int outputAddress) {
         this.operator = operator;
         addressA = registerAddressA;
         addressB = registerAddressB;

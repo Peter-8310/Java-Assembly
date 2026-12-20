@@ -2,15 +2,15 @@ package Testing.InstructionsTesting;
 
 import Components.DataMemory;
 import Components.RegisterFile;
+import InstructionSet.MemoryOperator;
 import Instructions.DataMovementInstruction;
-import Misc.MemoryInstructionSet;
 
 public class DataMovementInstructionTest {
     private static int checks;
 
     public static void main(String[] args) {
         log("Testing: All operation codes can be constructed");
-        for (MemoryInstructionSet opCode : MemoryInstructionSet.values()) {
+        for (MemoryOperator opCode : MemoryOperator.values()) {
             @SuppressWarnings("unused")
             DataMovementInstruction instruction = new DataMovementInstruction(opCode, 0, 1, 42);
         }
@@ -20,10 +20,10 @@ public class DataMovementInstructionTest {
         log("Testing: STORE writes memory and disables subsequent writes");
         RegisterFile registers = new RegisterFile(3);
         DataMemory memory = new DataMemory(4);
-        new DataMovementInstruction(MemoryInstructionSet.INIT, 0, 0, 123).execute(registers, memory);
-        new DataMovementInstruction(MemoryInstructionSet.INIT, 0, 1, 2).execute(registers, memory);
+        new DataMovementInstruction(MemoryOperator.INIT, 0, 0, 123).execute(registers, memory);
+        new DataMovementInstruction(MemoryOperator.INIT, 0, 1, 2).execute(registers, memory);
 
-        new DataMovementInstruction(MemoryInstructionSet.STORE, 0, 1, 0).execute(registers, memory);
+        new DataMovementInstruction(MemoryOperator.STORE, 0, 1, 0).execute(registers, memory);
 
         memory.setReadAddress(2);
         check("STORE writes the source value to the selected memory address", memory.getReadData() == 123);
@@ -36,7 +36,7 @@ public class DataMovementInstructionTest {
         check("STORE leaves data-memory writes disabled afterward", memory.getReadData() == unchangedValue);
 
         log("Testing: INIT debug output");
-        String init = new DataMovementInstruction(MemoryInstructionSet.INIT, 0, 1, 42).toString();
+        String init = new DataMovementInstruction(MemoryOperator.INIT, 0, 1, 42).toString();
         check("INIT toString includes its immediate", init.contains("immediate:42"));
 
         log("All DataMovementInstruction tests passed (" + checks + " checks).");

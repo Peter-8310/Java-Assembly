@@ -3,16 +3,16 @@ package Instructions;
 import Components.ArithmeticLogicUnit;
 import Components.DataMemory;
 import Components.RegisterFile;
-import Misc.MemoryInstructionSet;
+import InstructionSet.MemoryOperator;
 
 public class DataMovementInstruction extends Instruction{
 
-    private final MemoryInstructionSet opCode;
+    private final MemoryOperator opCode;
     private final int registerFromAddress;
     private final int registerInputValue;
     private final int registerToAddress;
 
-    public DataMovementInstruction(MemoryInstructionSet opCode, int registerFromAddress, int registerToAddress, int registerInputValue){
+    public DataMovementInstruction(MemoryOperator opCode, int registerFromAddress, int registerToAddress, int registerInputValue){
         if (opCode == null) {
             throw new IllegalArgumentException("Instruction opcode cannot be null.");
         }
@@ -54,7 +54,7 @@ public class DataMovementInstruction extends Instruction{
 
             }
 
-            case MOV -> {
+            case MOVE -> {
                 registerFile.setReadAddress1(registerFromAddress);
                 int value = registerFile.getReadData1();
 
@@ -82,7 +82,7 @@ public class DataMovementInstruction extends Instruction{
 
     @Override
     public String toString(){
-        if (opCode == MemoryInstructionSet.INIT) {
+        if (opCode == MemoryOperator.INIT) {
             return "DataMovementInstruction(" + opCode + ", " + registerFromAddress + ", "
                     + registerToAddress + ", immediate:" + registerInputValue + ")";
         }
