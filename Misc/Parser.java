@@ -4,7 +4,9 @@ import InstructionSet.ArithmeticOperator;
 import InstructionSet.ControlOperator;
 import InstructionSet.MemoryOperator;
 import InstructionSet.Operator;
+import Instructions.Instruction;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Parser {
@@ -39,18 +41,59 @@ public class Parser {
         stringToOperator.put("halt", ControlOperator.HALT);
     }
 
-    public static String stripInlineComment(String line, int index, boolean inBlockComment) {
+    public static String stripInlineComment(String line, int index, boolean[] inBlockComment) {
         if (index >= line.length()) return "";
-        
-        if (!inBlockComment && line.startsWith("//", index)) return "";
-        if (!inBlockComment && line.startsWith("/*", index)) return stripInlineComment(line, index + 2, true);
 
-        if (inBlockComment && line.startsWith("*/", index)) return stripInlineComment(line, index + 2, false);
+        if (!inBlockComment[0] && line.startsWith("//", index)) return "";
 
-        if (inBlockComment) {
-            return stripInlineComment(line, index + 1, true);
-        } else {
-            return line.charAt(index) + stripInlineComment(line, index + 1, false);
+        if (!inBlockComment[0] && line.startsWith("/*", index)) {
+            inBlockComment[0] = true;
+            return stripInlineComment(line, index + 2, inBlockComment);
         }
+
+        if (inBlockComment[0] && line.startsWith("*/", index)) {
+            inBlockComment[0] = false;
+            return stripInlineComment(line, index + 2, inBlockComment);
+        }
+
+        if (inBlockComment[0]) {
+            return stripInlineComment(line, index + 1, inBlockComment);
+        }
+
+        return line.charAt(index) + stripInlineComment(line, index + 1, inBlockComment);
+    }
+
+    public static void collectLabels(List<String> lines, int lineIndex, int address, Map<String, Integer> labels) {
+        if (lineIndex >= lines.size()) return;
+
+        String line = cleanLine(lines.get(lineIndex));
+        if (line.isEmpty()) {
+            collectLabels(lines, lineIndex + 1, address, labels);
+        } else if (line.startsWith(".")) {
+            String label = line.substring(1).trim().toLowerCase();
+            if (label.isEmpty() || label.matches(".*\\s+.*")) {
+                throw new IllegalArgumentException("Invalid label declaration: " + line);
+            }
+            if (labels.putIfAbsent(label, address) != null) {
+                throw new IllegalArgumentException("Duplicate label: ." + label);
+            }
+            collectLabels(lines, lineIndex + 1, address, labels);
+        } else {
+            collectLabels(lines, lineIndex + 1, address + 1, labels);
+        }
+    }
+
+    private static String cleanLine(String line) {
+        return line.trim().replaceAll("[;\\s]+$", "").trim();
+    }
+
+    public static void parseInstructions(List<String> lines, int lineIndex, Map<String, Integer> labels, List<Instruction> instructions) {
+        if (lineIndex >= lines.size()) return;
+
+        String line = cleanLine(lines.get(lineIndex));
+        if (!line.isEmpty() && !line.startsWith(".")) {
+            instructions.add(Instruction.fromString(line, labels));
+        }
+        parseInstructions(lines, lineIndex + 1, labels, instructions);
     }
 }

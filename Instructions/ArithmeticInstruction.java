@@ -1,7 +1,9 @@
 package Instructions;
 
 import Components.ArithmeticLogicUnit;
+import Components.CallStack;
 import Components.DataMemory;
+import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.ArithmeticOperator;
 
@@ -40,6 +42,11 @@ public class ArithmeticInstruction extends Instruction {
     @Override
     public void execute(RegisterFile registerFile, DataMemory dataMemory) {
         throw new UnsupportedOperationException("ArithmeticInstruction does not execute with data memory.");
+    }
+
+    @Override
+    public void execute(ProgramCounter programCounter, CallStack callStack) {
+        throw new UnsupportedOperationException("ArithmeticInstruction does not execute with a program counter");
     }
 
     @Override

@@ -1,4 +1,13 @@
-INIT r1 2;
-INIT r2 3;
-ADD r1 r2 r3;
-HALT;
+.addone
+    INIT r4 1;
+    ADD r1 r4 r1;
+    RET;
+
+.start    
+    INIT r1 2;// Hello world
+    INIT r2 3; /*
+    This is a comment
+    */ADD r1 r2 r3;
+    CALL .addone;
+    JUMP .addone;
+    HALT;

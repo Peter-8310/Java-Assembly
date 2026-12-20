@@ -1,7 +1,9 @@
 package Instructions;
 
 import Components.ArithmeticLogicUnit;
+import Components.CallStack;
 import Components.DataMemory;
+import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.MemoryOperator;
 
@@ -81,11 +83,15 @@ public class DataMovementInstruction extends Instruction{
     }
 
     @Override
+    public void execute(ProgramCounter programCounter, CallStack callStack) {
+        throw new UnsupportedOperationException("DataMovementInstruction does not execute with a program counter.");
+    }
+
+    @Override
     public String toString(){
         if (opCode == MemoryOperator.INIT) {
-            return "DataMovementInstruction(" + opCode + ", " + registerFromAddress + ", "
-                    + registerToAddress + ", immediate:" + registerInputValue + ")";
+            return "DataMovementInstruction(" + opCode + ", addressTo:" + registerToAddress + ", immediate:" + registerInputValue + ")";
         }
-        return "DataMovementInstruction(" + opCode + ", " + registerFromAddress + ", " + registerToAddress + ")";
+        return "DataMovementInstruction(" + opCode + ", addressFrom:" + registerFromAddress + ", addressTo" + registerToAddress + ")";
     }
 }

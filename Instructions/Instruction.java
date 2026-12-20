@@ -1,23 +1,34 @@
 package Instructions;
 
 import Components.ArithmeticLogicUnit;
+import Components.CallStack;
 import Components.DataMemory;
+import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.ArithmeticOperator;
+import InstructionSet.ControlOperator;
 import InstructionSet.MemoryOperator;
 import InstructionSet.Operator;
 import Misc.Parser;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Map;
 
 public abstract class Instruction{
+
     public abstract void execute(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile);
     public abstract void execute(RegisterFile registerFile, DataMemory dataMemory);
+    public abstract void execute(ProgramCounter programCounter, CallStack callStack);
 
-    //INIT r1 2;
     public static Instruction fromString(String line){
-        line = Parser.stripInlineComment(line, 0, false).trim().replaceAll("[;\\s]+$", "").toLowerCase(); // wth is this line bro 😭
+        return fromString(line, Collections.emptyMap());
+    }
 
-        String[] tokens = line.split(" ");
+    public static Instruction fromString(String line, Map<String, Integer> labels){
+        // wth is this line bro 😭
+        line = line.replaceAll("[;\\s]+$", "").trim().toLowerCase();
+
+        String[] tokens = line.split("\\s+");
         
         String operator = tokens[0];
         if (Parser.stringToOperator.containsKey(operator)){
@@ -33,10 +44,9 @@ public abstract class Instruction{
                             registerAddrs[i] = Integer.parseInt(operand.substring(1));
                             i++;
                         }
-                        //For some reasons arithmetiO
                         return new ArithmeticInstruction(arithmeticOpCode, registerAddrs[0], registerAddrs[1], registerAddrs[2]);
                     } catch (NumberFormatException _) {
-                        throw new NumberFormatException("Parser fault: register"+ operands[i] +" not formatted correctly");
+                        throw new NumberFormatException("Parser fault: register "+ operands[i] +" not formatted correctly");
                     }
                 }
                 case MemoryOperator memoryOpCode -> {
@@ -66,8 +76,34 @@ public abstract class Instruction{
                         throw new NumberFormatException("Parser fault: " + operands[i] + " not formatted correctly: " + e.getMessage());
                     }
                 }
+                case ControlOperator controlOpcode ->{
+                    String[] operands = Arrays.copyOfRange(tokens, 1, tokens.length);
+                    int instructionAddr;
+                    if (controlOpcode == ControlOperator.HALT || controlOpcode == ControlOperator.RET) {
+                        if (operands.length != 0) {
+                            throw new IllegalArgumentException("Parser fault: " + controlOpcode + " takes no operands");
+                        }
+                        instructionAddr = -1;
+                    } else {
+                        if (operands.length != 1) {
+                            throw new IllegalArgumentException("Parser fault: " + controlOpcode + " requires one target");
+                        }
+                        String target = operands[0];
+                        try {
+                            instructionAddr = Integer.parseInt(target);
+                        } catch (NumberFormatException numberException) {
+                            String label = target.startsWith(".") ? target.substring(1) : target;
+                            Integer labelAddress = labels.get(label);
+                            if (labelAddress == null) {
+                                throw new IllegalArgumentException("Parser fault: label " + target + " not found", numberException);
+                            }
+                            instructionAddr = labelAddress;
+                        }
+                    }
+                    return new ControlInstruction(controlOpcode, instructionAddr);
+                }
                 default -> {
-                    throw new IllegalArgumentException("Parser fault: opCode"+ opCode + " not found");
+                    throw new IllegalArgumentException("Parser fault: opCode "+ opCode + " not found");
                 }
             }
         } else {
