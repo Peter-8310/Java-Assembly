@@ -4,6 +4,13 @@ import Instructions.ControlInstruction;
 import Instructions.DataMovementInstruction;
 import Instructions.Instruction;
 
+/**
+ * Coordinates instruction fetch and execution for the CPU components.
+ * <p>
+ * Each call to {@link #fetchAndExecute()} fetches one instruction, dispatches
+ * it to the appropriate component, and advances the program counter unless
+ * the instruction halts execution.
+ */
 public class ControlUnit {
     private final ArithmeticLogicUnit arithmeticLogicUnit;
     private final RegisterFile registerFile;
@@ -14,6 +21,16 @@ public class ControlUnit {
     private boolean halted;
 
 
+    /**
+     * Creates a control unit using the supplied CPU components.
+     *
+     * @param arithmeticLogicUnit the ALU used for arithmetic and control tests
+     * @param registerFile the general-purpose register file
+     * @param dataMemory the memory used by data movement instructions
+     * @param instructionMemory the memory that supplies instructions
+     * @param programCounter the source and destination of instruction addresses
+     * @param callStack the stack used by control instructions
+     */
     public ControlUnit(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile, DataMemory dataMemory, InstructionMemory instructionMemory, ProgramCounter programCounter, CallStack callStack){
         this.arithmeticLogicUnit = arithmeticLogicUnit;
         this.registerFile = registerFile;
@@ -23,10 +40,25 @@ public class ControlUnit {
         this.callStack = callStack;
     }
 
+    /**
+     * Reports whether execution has reached a halt instruction.
+     *
+     * @return {@code true} after a halt instruction executes; {@code false}
+     *         otherwise
+     */
     public boolean isHalted() {
         return halted;
     }
 
+    /**
+     * Fetches and executes the instruction at the program counter.
+     * <p>
+     * A call after the control unit has halted performs no operation. For a
+     * normal instruction, the program counter advances after execution.
+     *
+     * @throws IllegalArgumentException if the fetched instruction type is
+     *         unsupported
+     */
     public void fetchAndExecute(){
         if (halted) return;
 

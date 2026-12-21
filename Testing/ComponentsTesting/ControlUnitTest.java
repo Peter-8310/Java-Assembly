@@ -25,7 +25,7 @@ public class ControlUnitTest {
                 new DataMemory(4),
                 instructionMemory,
                 programCounter,
-                new CallStack());
+                new CallStack(32));
 
         controlUnit.fetchAndExecute();
         if (!controlUnit.isHalted()) {

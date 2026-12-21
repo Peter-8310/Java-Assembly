@@ -1,17 +1,17 @@
 .addone
-    INIT r4 1; //r4 -> 1
-    ADD r3 r4 r1; //r1 ->6
-    RET;
+    INIT r4 1 //r4 -> 1
+    ADD r3 r4 r1 //r1 ->6
+    RET
 
 .start    
-    INIT r1 2; //r1 -> 2
-    INIT r2 3; //r2 -> 3
-    ADD r1 r2 r3; //r3 -> 2+3=5
-    CALL .addone;
+    INIT r1 2 //r1 -> 2
+    INIT r2 3 //r2 -> 3
+    ADD r1 r2 r3 //r3 -> 2+3=5
+    CALL .addone
     /*
     r1 should be 6
     r2 should be 3
     r3 should be 5
     r4 should be 1
     */
-    HALT;
+    HALT

@@ -25,11 +25,6 @@ public class JavaAssembly {
 
         List<Instruction> instructions = new ArrayList<>();
         Parser.parseInstructions(lines, 0, labels, instructions);
-        log("Parsed instructions: ");
-        for (Instruction instruction : instructions) {
-            log(instruction);
-        }
-        log("");
 
         if (!labels.containsKey("start")){
             throw new IllegalArgumentException("Entry point .start not found");
@@ -41,8 +36,8 @@ public class JavaAssembly {
         cpu.loadInstructionsIntoMemory(arrayInstructions);
         log("Running instructions");
         cpu.run();
-        log("File "+ path + " ran successful! logging registers");
-        cpu.debugRegisters(1, 2, 3, 4);
+        log("File "+ path + " ran successfully! logging registers");
+        cpu.debugRegisters(1, 2, 3, 4, 5, 6);
         
     }
 

@@ -107,7 +107,7 @@ public abstract class Instruction{
                 }
             }
         } else {
-            throw new IllegalArgumentException("Parser fault: operator"+ operator + " not found");
+            throw new IllegalArgumentException("Parser fault: operator "+ operator + " not found");
         }
     }
 

@@ -16,7 +16,7 @@ public class CentralProcessingUnit {
         programCounter = new ProgramCounter(entryPoint);
         instructionMemory = new InstructionMemory(entryPoint);
         dataMemory = new DataMemory(1024);
-        callStack = new CallStack();
+        callStack = new CallStack(128);
         controlUnit = new ControlUnit(arithmeticLogicUnit, registerFile, dataMemory, instructionMemory, programCounter, callStack);
     }
 

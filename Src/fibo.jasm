@@ -1,0 +1,19 @@
+.start
+    init r1 0
+    init r2 1
+    init r3 0
+    init r4 10
+    init r5 1
+    init r6 0
+.call
+    call .label
+    jn .call
+    halt
+
+.label
+    add r1 r2 r3
+    move r2 r1
+    move r3 r2
+    sub r4 r5 r4
+    sub r5 r4 r6
+    ret

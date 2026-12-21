@@ -96,7 +96,7 @@ public class ControlInstructionTest {
                 new DataMemory(4),
                 instructionMemory,
                 programCounter,
-                new CallStack()
+                new CallStack(32)
             );
         return controlUnit;
     }
