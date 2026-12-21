@@ -2,13 +2,13 @@ package Instructions;
 
 import Components.ArithmeticLogicUnit;
 import Components.CallStack;
-import Components.DataMemory;
 import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.ArithmeticOperator;
 import InstructionSet.ControlOperator;
 import InstructionSet.MemoryOperator;
 import InstructionSet.Operator;
+import MemoryMappedComponents.BusDevice;
 import Misc.Parser;
 import java.util.Arrays;
 import java.util.Collections;
@@ -17,7 +17,7 @@ import java.util.Map;
 public abstract class Instruction{
 
     public abstract void execute(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile);
-    public abstract void execute(RegisterFile registerFile, DataMemory dataMemory);
+    public abstract void execute(RegisterFile registerFile, BusDevice memoryBus);
     public abstract void execute(ProgramCounter programCounter, CallStack callStack, ArithmeticLogicUnit ArithmeticLogicUnit);
 
     public static Instruction fromString(String line){

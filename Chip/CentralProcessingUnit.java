@@ -1,6 +1,7 @@
 package Chip;
 import Components.*;
 import Instructions.Instruction;
+import MemoryMappedComponents.Bus;
 
 public class CentralProcessingUnit {
     private final ControlUnit controlUnit;
@@ -9,16 +10,19 @@ public class CentralProcessingUnit {
     private final ProgramCounter programCounter;
     private final InstructionMemory instructionMemory;
     private final DataMemory dataMemory;
-    private final CallStack callStack;  
+    private final CallStack callStack;
+    private final Bus memoryBus;  
     
     public CentralProcessingUnit(int entryPoint){
         arithmeticLogicUnit = new ArithmeticLogicUnit();
-        registerFile = new RegisterFile(32);
+        registerFile = new RegisterFile(64);
         programCounter = new ProgramCounter(entryPoint);
         instructionMemory = new InstructionMemory(entryPoint);
-        dataMemory = new DataMemory(1024);
-        callStack = new CallStack(128);
-        controlUnit = new ControlUnit(arithmeticLogicUnit, registerFile, dataMemory, instructionMemory, programCounter, callStack);
+        dataMemory = new DataMemory(4096);
+        memoryBus = new Bus();
+        memoryBus.map(0, 4096, dataMemory);
+        callStack = new CallStack(1024);
+        controlUnit = new ControlUnit(arithmeticLogicUnit, registerFile, memoryBus, instructionMemory, programCounter, callStack);
     }
 
     public void loadInstructionsIntoMemory(Instruction[] instructions){

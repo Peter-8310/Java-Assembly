@@ -2,10 +2,10 @@ package Instructions;
 
 import Components.ArithmeticLogicUnit;
 import Components.CallStack;
-import Components.DataMemory;
 import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.ArithmeticOperator;
+import MemoryMappedComponents.BusDevice;
 
 public class ArithmeticInstruction extends Instruction {
 
@@ -40,7 +40,7 @@ public class ArithmeticInstruction extends Instruction {
     }
 
     @Override
-    public void execute(RegisterFile registerFile, DataMemory dataMemory) {
+    public void execute(RegisterFile registerFile, BusDevice memoryBus) {
         throw new UnsupportedOperationException("ArithmeticInstruction does not execute with data memory.");
     }
 

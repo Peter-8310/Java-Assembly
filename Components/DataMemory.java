@@ -1,5 +1,6 @@
 package Components;
 import Memory.Register;
+import MemoryMappedComponents.BusDevice;
 
 /**
  * Provides a fixed-size collection of addressable integer registers.
@@ -7,7 +8,7 @@ import Memory.Register;
  * Reads are available immediately. Writes are applied only when
  * {@link #clock()} is called while writing is enabled.
  */
-public class DataMemory {
+public class DataMemory implements BusDevice{
     private final Register[] registers;
 
     private boolean writeEnable;

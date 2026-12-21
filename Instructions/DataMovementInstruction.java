@@ -2,10 +2,10 @@ package Instructions;
 
 import Components.ArithmeticLogicUnit;
 import Components.CallStack;
-import Components.DataMemory;
 import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.MemoryOperator;
+import MemoryMappedComponents.BusDevice;
 
 public class DataMovementInstruction extends Instruction{
 
@@ -25,14 +25,14 @@ public class DataMovementInstruction extends Instruction{
     }
 
     @Override
-    public void execute(RegisterFile registerFile, DataMemory dataMemory) {
+    public void execute(RegisterFile registerFile, BusDevice memoryBus) {
         switch (opCode){
             case LOAD -> {
                 registerFile.setReadAddress1(registerFromAddress);
                 int memoryAddress = registerFile.getReadData1();
 
-                dataMemory.setReadAddress(memoryAddress);
-                int valueFrom = dataMemory.getReadData();
+                memoryBus.setReadAddress(memoryAddress);
+                int valueFrom = memoryBus.getReadData();
                 
                 registerFile.setWriteAddress(registerToAddress);
                 registerFile.setDataIn(valueFrom);
@@ -48,11 +48,11 @@ public class DataMovementInstruction extends Instruction{
                 int storeValue = registerFile.getReadData1();
                 int memoryAddress = registerFile.getReadData2();
 
-                dataMemory.setWriteAddress(memoryAddress);
-                dataMemory.setDataIn(storeValue);
-                dataMemory.setWriteEnable(true);
-                dataMemory.clock();
-                dataMemory.setWriteEnable(false);
+                memoryBus.setWriteAddress(memoryAddress);
+                memoryBus.setDataIn(storeValue);
+                memoryBus.setWriteEnable(true);
+                memoryBus.clock();
+                memoryBus.setWriteEnable(false);
 
             }
 

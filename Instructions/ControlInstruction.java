@@ -2,10 +2,10 @@ package Instructions;
 
 import Components.ArithmeticLogicUnit;
 import Components.CallStack;
-import Components.DataMemory;
 import Components.ProgramCounter;
 import Components.RegisterFile;
 import InstructionSet.ControlOperator;
+import MemoryMappedComponents.BusDevice;
 import Misc.Flag;
 
 public class ControlInstruction extends Instruction{
@@ -93,7 +93,7 @@ public class ControlInstruction extends Instruction{
         throw new UnsupportedOperationException("ControlInstruction does not execute with an arithmetic logic unit.");
     }
     @Override
-    public void execute(RegisterFile registerFile, DataMemory dataMemory){
+    public void execute(RegisterFile registerFile, BusDevice memoryBus){
         throw new UnsupportedOperationException("ControlInstruction does not execute with a register file.");
     }
 

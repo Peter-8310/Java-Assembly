@@ -3,6 +3,7 @@ import Instructions.ArithmeticInstruction;
 import Instructions.ControlInstruction;
 import Instructions.DataMovementInstruction;
 import Instructions.Instruction;
+import MemoryMappedComponents.BusDevice;
 
 /**
  * Coordinates instruction fetch and execution for the CPU components.
@@ -14,12 +15,13 @@ import Instructions.Instruction;
 public class ControlUnit {
     private final ArithmeticLogicUnit arithmeticLogicUnit;
     private final RegisterFile registerFile;
-    private final DataMemory dataMemory;
     private final InstructionMemory instructionMemory;
     private final ProgramCounter programCounter;  
     private final CallStack callStack;
+    private final BusDevice memoryBus;  
     private boolean halted;
     private Instruction currentInstruction;
+    
 
 
     /**
@@ -32,13 +34,13 @@ public class ControlUnit {
      * @param programCounter the source and destination of instruction addresses
      * @param callStack the stack used by control instructions
      */
-    public ControlUnit(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile, DataMemory dataMemory, InstructionMemory instructionMemory, ProgramCounter programCounter, CallStack callStack){
+    public ControlUnit(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile, BusDevice memoryBus, InstructionMemory instructionMemory, ProgramCounter programCounter, CallStack callStack){
         this.arithmeticLogicUnit = arithmeticLogicUnit;
         this.registerFile = registerFile;
-        this.dataMemory = dataMemory;
         this.instructionMemory = instructionMemory;
         this.programCounter = programCounter;
         this.callStack = callStack;
+        this.memoryBus = memoryBus;
     }
 
     /**
@@ -75,7 +77,7 @@ public class ControlUnit {
 
         switch (instruction) {
             case ArithmeticInstruction arithmetic -> arithmetic.execute(arithmeticLogicUnit, registerFile);
-            case DataMovementInstruction dataMovement -> dataMovement.execute(registerFile, dataMemory);
+            case DataMovementInstruction dataMovement -> dataMovement.execute(registerFile, memoryBus);
             case ControlInstruction control -> control.execute(programCounter, callStack, arithmeticLogicUnit);
             default -> throw new IllegalArgumentException("Unknown instruction type");
         }
