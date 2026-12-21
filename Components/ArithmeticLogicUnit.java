@@ -2,6 +2,9 @@ package Components;
 
 import InstructionSet.ArithmeticOperator;
 import Misc.Flag;
+import java.awt.*;
+import java.awt.geom.Path2D;
+import javax.swing.*;
 
 /**
  * Performs arithmetic and bitwise operations on two 32-bit integer (Java intergers) operands.
@@ -173,4 +176,72 @@ public class ArithmeticLogicUnit {
         this.operator = op;
         out = compute();
     }
+
+    public void GraphicalUserInterface() {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Arithmetic Logic Unit");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(1000, 600);
+
+            JPanel canvas = new JPanel() {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    super.paintComponent(g);
+                    Graphics2D g2d = (Graphics2D) g;
+                    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                    // Left-to-right ALU shape with a flat vertical inner notch tip
+                    Path2D.Double alu = new Path2D.Double();
+                    alu.moveTo(400, 110);
+                    alu.lineTo(400, 220);
+                    alu.lineTo(455, 235);
+                    alu.lineTo(455, 280);
+                    alu.lineTo(400, 300);
+                    alu.lineTo(400, 390);
+                    alu.lineTo(600, 330);
+                    alu.lineTo(600, 170); 
+                    alu.closePath();
+
+                    // Fill & outline ALU
+                    g2d.setColor(new Color(70, 130, 180));
+                    g2d.fill(alu);
+                    g2d.setColor(Color.BLACK);
+                    g2d.setStroke(new BasicStroke(3f));
+                    g2d.draw(alu);
+
+                    // Draw horizontal input/output wires
+                    g2d.drawLine(320, 155, 400, 155);
+                    g2d.drawLine(320, 345, 400, 345);
+                    g2d.drawLine(600, 250, 680, 250);
+                    g2d.drawLine(500, 140, 500, 90);
+                    g2d.drawLine(500, 360, 500, 410);
+
+                    // Draw live operand & output values
+                    g2d.setFont(new Font("Monospaced", Font.BOLD, 16));
+                    g2d.drawString("A = " + a, 210, 160);
+                    g2d.drawString("B = " + b, 210, 350);
+                    g2d.drawString("OUT = " + out, 695, 255);
+
+                    // Draw active operator inside the ALU body
+                    g2d.setColor(Color.WHITE);
+                    g2d.setFont(new Font("SansSerif", Font.BOLD, 20));
+                    g2d.drawString("ALU", 485, 257);
+
+                    // Draw status flags above the ALU
+                    g2d.setColor(Color.DARK_GRAY);
+                    g2d.setFont(new Font("Monospaced", Font.ITALIC|Font.BOLD, 14));
+                    g2d.drawString("Flags: Zero=" + (zeroFlag ? 1 : 0)
+                            + " Carry=" + (carryFlag ? 1 : 0)
+                            + " Negative=" + (negativeFlag ? 1 : 0)
+                            + " oVerflow=" + (overflowFlag ? 1 : 0), 350, 78);
+                    g2d.drawString("Operator: " + (operator != null ? operator.toString() : "NONE"), 435, 430);
+                }
+            };
+
+            frame.add(canvas);
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
+    }
+
 }
