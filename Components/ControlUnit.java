@@ -19,6 +19,7 @@ public class ControlUnit {
     private final ProgramCounter programCounter;  
     private final CallStack callStack;
     private boolean halted;
+    private Instruction currentInstruction;
 
 
     /**
@@ -50,6 +51,10 @@ public class ControlUnit {
         return halted;
     }
 
+    public Instruction getCurrentInstruction() {
+        return currentInstruction;
+    }
+
     /**
      * Fetches and executes the instruction at the program counter.
      * <p>
@@ -66,6 +71,7 @@ public class ControlUnit {
 
         instructionMemory.setAddress(address);
         Instruction instruction = instructionMemory.getInstruction();
+        currentInstruction = instruction;
 
         switch (instruction) {
             case ArithmeticInstruction arithmetic -> arithmetic.execute(arithmeticLogicUnit, registerFile);

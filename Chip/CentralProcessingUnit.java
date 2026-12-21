@@ -1,3 +1,4 @@
+package Chip;
 import Components.*;
 import Instructions.Instruction;
 
@@ -30,7 +31,17 @@ public class CentralProcessingUnit {
         }
     }
 
-    //for testing and debug, remove when finished
+    public void visualDebug(){
+        arithmeticLogicUnit.GraphicalUserInterface(this::step);
+    }
+
+    public void step(){
+        controlUnit.fetchAndExecute();
+        arithmeticLogicUnit.refreshGui();
+        arithmeticLogicUnit.setInstruction(controlUnit.getCurrentInstruction());
+    }
+
+    //for testing and debug
     public void debugRegisters(int... addresses) {
         if (addresses.length % 2 != 0) {
             throw new IllegalArgumentException("Provide register addresses in pairs.");

@@ -1,6 +1,7 @@
 package Components;
 
 import InstructionSet.ArithmeticOperator;
+import Instructions.Instruction;
 import Misc.Flag;
 import java.awt.*;
 import java.awt.geom.Path2D;
@@ -20,6 +21,10 @@ public class ArithmeticLogicUnit {
     private boolean negativeFlag;
     private boolean overflowFlag;
     private ArithmeticOperator operator;
+    
+    private JFrame frame;
+    private JPanel canvas;
+    private Instruction currentInstruction;
 
     /**
      * Creates an ALU initialized to add zero plus zero.
@@ -178,12 +183,20 @@ public class ArithmeticLogicUnit {
     }
 
     public void GraphicalUserInterface() {
+        createGraphicalUserInterface(null);
+    }
+
+    public void GraphicalUserInterface(Runnable stepAction) {
+        createGraphicalUserInterface(stepAction);
+    }
+
+    private void createGraphicalUserInterface(Runnable stepAction) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Arithmetic Logic Unit");
+            frame = new JFrame("Arithmetic Logic Unit");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setSize(1000, 600);
 
-            JPanel canvas = new JPanel() {
+            canvas = new JPanel() {
                 @Override
                 protected void paintComponent(Graphics g) {
                     super.paintComponent(g);
@@ -221,6 +234,7 @@ public class ArithmeticLogicUnit {
                     g2d.drawString("A = " + a, 210, 160);
                     g2d.drawString("B = " + b, 210, 350);
                     g2d.drawString("OUT = " + out, 695, 255);
+                    g2d.drawString("Current instruction: " + currentInstruction, 10, 10);
 
                     // Draw active operator inside the ALU body
                     g2d.setColor(Color.WHITE);
@@ -238,10 +252,29 @@ public class ArithmeticLogicUnit {
                 }
             };
 
-            frame.add(canvas);
+            JPanel content = new JPanel(new BorderLayout());
+            content.add(canvas, BorderLayout.CENTER);
+            if (stepAction != null) {
+                JButton stepButton = new JButton("Step");
+                stepButton.addActionListener(event -> stepAction.run());
+                JPanel controls = new JPanel();
+                controls.add(stepButton);
+                content.add(controls, BorderLayout.SOUTH);
+            }
+            frame.setContentPane(content);
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
         });
     }
 
+    public void setInstruction(Instruction instruction){
+        currentInstruction = instruction;
+    }
+
+    //Call this on clock cycle 
+    public void refreshGui() {
+        if (canvas != null) {
+            SwingUtilities.invokeLater(canvas::repaint);
+        }
+    }
 }

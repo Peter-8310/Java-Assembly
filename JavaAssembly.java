@@ -1,3 +1,4 @@
+import Chip.CentralProcessingUnit;
 import Instructions.Instruction;
 import Misc.Parser;
 import java.io.File;
@@ -38,7 +39,6 @@ public class JavaAssembly {
         cpu.run();
         log("File "+ path + " ran successfully! logging registers");
         cpu.debugRegisters(1, 2, 3, 4, 5, 6);
-        
     }
 
     public static void log(Object message){
