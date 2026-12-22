@@ -1,0 +1,71 @@
+.start
+    // SATA register addresses
+    init r0 0x10000 // DATA
+    init r1 0x10001 // ADDRESS
+    init r2 0x10002 // COMMAND
+
+    // Write 12345678 to disk word 0
+    init r3 0
+    store r3 r1 // disk address = 0
+    
+    init r4 12345678
+    store r4 r0 // DATA = value
+    
+    init r5 1
+    store r5 r2 // COMMAND = WRITE
+
+    // Write 23456789 to disk word 1
+    init r3 1
+    store r3 r1 // disk address = 1
+    
+    init r4 23456789
+    store r4 r0 // DATA = value
+    
+    init r5 1
+    store r5 r2 // COMMAND = WRITE
+
+    // Read disk word 0; expect r10 = 12345678
+    init r3 0
+    store r3 r1
+    init r5 0
+    
+    store r5 r2 // COMMAND = READ
+    load r0 r10
+
+    // Read disk word 1; expect r11 = 23456789
+    init r3 1
+    store r3 r1
+    
+    store r5 r2 // COMMAND = READ
+    load r0 r11
+
+    // Overwrite disk word 0 with 99, then reread; expect r12 = 99
+    init r3 0
+    store r3 r1
+    
+    init r4 99
+    store r4 r0
+    
+    init r5 1
+    store r5 r2 // COMMAND = WRITE
+    
+    init r5 0
+    store r5 r2 // COMMAND = READ
+    
+    load r0 r12
+
+    // Write disk word 10 with 120; then reread; expect r9=120
+    init r6 10
+    store r6 r1 //address
+    
+    init r7 120
+    store r7 r0 // data 
+    
+    init r8 1
+    store r8 r2 // command write
+
+    init r9 0
+    store r9 r2 //command read
+    load r0 r9
+
+    halt

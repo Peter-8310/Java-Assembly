@@ -1,4 +1,5 @@
 package MemoryMappedComponents;
+
 public interface BusDevice {
     void setWriteEnable(boolean value);
     void setWriteAddress(int localAddress);

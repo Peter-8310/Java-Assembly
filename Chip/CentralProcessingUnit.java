@@ -2,6 +2,8 @@ package Chip;
 import Components.*;
 import Instructions.Instruction;
 import MemoryMappedComponents.Bus;
+import MemoryMappedComponents.SerialAdvancedTechnologyAttachment;
+import java.nio.file.Paths;
 
 public class CentralProcessingUnit {
     private final ControlUnit controlUnit;
@@ -21,11 +23,15 @@ public class CentralProcessingUnit {
         dataMemory = new DataMemory(4096);
         callStack = new CallStack(1024);
 
+        DiskDriver disk = new DiskDriver(Paths.get("data", "disk.img"));
+
         RandomAccessMemory randomAccessMemory = new RandomAccessMemory(0xF000);
+        SerialAdvancedTechnologyAttachment sata = new SerialAdvancedTechnologyAttachment(4, disk);
 
         memoryBus = new Bus();
         memoryBus.map(0, 4096, dataMemory);
         memoryBus.map(4096, 0xF000, randomAccessMemory);
+        memoryBus.map(0x10000, 4, sata);
 
         controlUnit = new ControlUnit(arithmeticLogicUnit, registerFile, memoryBus, instructionMemory, programCounter, callStack);
     }
