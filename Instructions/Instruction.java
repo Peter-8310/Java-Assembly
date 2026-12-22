@@ -41,7 +41,7 @@ public abstract class Instruction{
                     try {
                         int[] registerAddrs = new int[3];
                         for (String operand:operands) {
-                            registerAddrs[i] = Integer.parseInt(operand.substring(1));
+                            registerAddrs[i] = Parser.parseValue(operand.substring(1));
                             i++;
                         }
                         return new ArithmeticInstruction(arithmeticOpCode, registerAddrs[0], registerAddrs[1], registerAddrs[2]);
@@ -57,9 +57,9 @@ public abstract class Instruction{
                         int[] registerAddrs = new int[2];
                         for (String operand:operands) {
                             if (memoryOpCode.equals(MemoryOperator.INIT) && i == 1){
-                                registerAddrs[i] = Integer.parseInt(operand);
+                                registerAddrs[i] = Parser.parseValue(operand);
                             } else {
-                                registerAddrs[i] = Integer.parseInt(operand.substring(1));
+                                registerAddrs[i] = Parser.parseValue(operand.substring(1));
                             }
                             
                             i++;
@@ -90,7 +90,7 @@ public abstract class Instruction{
                         }
                         String target = operands[0];
                         try {
-                            instructionAddr = Integer.parseInt(target);
+                            instructionAddr = Parser.parseValue(target);
                         } catch (NumberFormatException numberException) {
                             String label = target.startsWith(".") ? target.substring(1) : target;
                             Integer labelAddress = labels.get(label);

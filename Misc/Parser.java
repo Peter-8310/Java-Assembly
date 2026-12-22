@@ -41,6 +41,33 @@ public class Parser {
         stringToOperator.put("halt", ControlOperator.HALT);
     }
 
+    public static int parseValue(String s){
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            String trimmed = s.trim();
+            if (trimmed.isEmpty()) {
+                throw new NumberFormatException("Empty string");
+            }
+        
+            int sign = 1;
+            int index = 0;
+            if (trimmed.charAt(0) == '-') {
+                sign = -1;
+                index = 1;
+            } else if (trimmed.charAt(0) == '+') {
+                index = 1;
+            }
+        
+            if (trimmed.startsWith("0b", index) || trimmed.startsWith("0B", index)) {
+                String binaryDigits = trimmed.substring(index + 2);
+                return sign * Integer.parseInt(binaryDigits, 2);
+            }
+        
+            return Integer.decode(trimmed);
+        }
+    }
+
     public static String stripInlineComment(String line, int index, boolean[] inBlockComment) {
         if (index >= line.length()) return "";
 
