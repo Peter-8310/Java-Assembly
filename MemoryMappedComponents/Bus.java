@@ -1,10 +1,11 @@
 package MemoryMappedComponents;
 
+import Chip.RandomAccessMemory;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Bus implements BusDevice {
-    private record MappedDevice(int start, int end, BusDevice device) {}
+    private record MappedDevice(int start, int end, BusDevice device){}
     private final List<MappedDevice> devices = new ArrayList<>();
 
     private boolean writeEnable;
@@ -16,7 +17,7 @@ public class Bus implements BusDevice {
         devices.add(new MappedDevice(startAddress, startAddress + size - 1, device));
     }
 
-    private MappedDevice resolve(int address) {
+    private MappedDevice getMappedDevice(int address) {
         for (MappedDevice entry : devices) {
             if (address >= entry.start() && address <= entry.end()) {
                 return entry;
@@ -44,8 +45,7 @@ public class Bus implements BusDevice {
     public void clock() {
         if (!writeEnable) return;
 
-        // Address decoder: route write ONLY to the matching device
-        MappedDevice target = resolve(writeAddress);
+        MappedDevice target = getMappedDevice(writeAddress);
         int localOffset = writeAddress - target.start();
 
         target.device().setWriteAddress(localOffset);
@@ -58,13 +58,19 @@ public class Bus implements BusDevice {
     @Override
     public void setReadAddress(int address) {
         this.readAddress = address;
-        MappedDevice target = resolve(address);
-        target.device().setReadAddress(address - target.start());
+        MappedDevice target = getMappedDevice(address);
+        BusDevice device = target.device();
+        device.setReadAddress(address - target.start());
+        if (device instanceof RandomAccessMemory ram) {
+            ram.setReadEnable(true);
+            ram.clock();
+            ram.setReadEnable(false);            
+        }
     }
 
     @Override
     public int getReadData() {
-        MappedDevice target = resolve(readAddress);
+        MappedDevice target = getMappedDevice(readAddress);
         return target.device().getReadData();
     }
 }

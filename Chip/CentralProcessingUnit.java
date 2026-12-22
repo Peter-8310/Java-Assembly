@@ -19,9 +19,14 @@ public class CentralProcessingUnit {
         programCounter = new ProgramCounter(entryPoint);
         instructionMemory = new InstructionMemory(entryPoint);
         dataMemory = new DataMemory(4096);
+        callStack = new CallStack(1024);
+
+        RandomAccessMemory randomAccessMemory = new RandomAccessMemory(0xF000);
+
         memoryBus = new Bus();
         memoryBus.map(0, 4096, dataMemory);
-        callStack = new CallStack(1024);
+        memoryBus.map(4096, 0xF000, randomAccessMemory);
+
         controlUnit = new ControlUnit(arithmeticLogicUnit, registerFile, memoryBus, instructionMemory, programCounter, callStack);
     }
 

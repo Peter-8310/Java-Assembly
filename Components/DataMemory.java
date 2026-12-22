@@ -1,6 +1,6 @@
 package Components;
 import Memory.Register;
-import MemoryMappedComponents.BusDevice;
+import MemoryMappedComponents.*;
 
 /**
  * Provides a fixed-size collection of addressable integer registers.
@@ -34,6 +34,7 @@ public class DataMemory implements BusDevice{
         writeEnable = false;
         writeAddress = 0;
         readAddress = 0;
+
     }
 
     /**
@@ -41,6 +42,7 @@ public class DataMemory implements BusDevice{
      *
      * @param value {@code true} to allow a write; {@code false} to ignore writes
      */
+    @Override
     public void setWriteEnable(boolean value){
         writeEnable = value;
     }
@@ -52,6 +54,7 @@ public class DataMemory implements BusDevice{
      * @throws IllegalArgumentException if {@code registerAddress} is outside
      *         the range of this memory
      */
+    @Override
     public void setWriteAddress(int registerAddress){
         validateAddress(registerAddress);
         writeAddress = registerAddress;
@@ -62,6 +65,7 @@ public class DataMemory implements BusDevice{
      *
      * @param dataIn the value to store
      */
+    @Override
     public void setDataIn(int dataIn) {
         this.dataIn = dataIn;
     }
@@ -71,6 +75,7 @@ public class DataMemory implements BusDevice{
      * <p>
      * If writing is disabled, this method performs no operation.
      */
+    @Override
     public void clock() {
         if (writeEnable) {
             registers[writeAddress].setWriteEnable(true);
@@ -87,6 +92,7 @@ public class DataMemory implements BusDevice{
      * @throws IllegalArgumentException if {@code readAddress} is outside the
      *         range of this memory
      */
+    @Override
     public void setReadAddress(int readAddress){
         validateAddress(readAddress);
         this.readAddress = readAddress;
@@ -97,6 +103,7 @@ public class DataMemory implements BusDevice{
      *
      * @return the current read data
      */
+    @Override
     public int getReadData(){
         return registers[readAddress].getValue(); 
     }
