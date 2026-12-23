@@ -1,24 +1,31 @@
 // 1. Test lower boundary of RAM (address 4096 / 0x1000)
-.start
+.lower
     init r0 0x1000         // r0 = 0x1000 = 4096 (first address of RandomAccessMemory)
     init r1 12345          // r1 = test value
     store r1 r0            // RAM[4096] = 12345
     load r0 r2             // r2 = RAM[4096] -> expect r2 = 12345
+    ret
 
 // 2. Test upper boundary of RAM (address 65535 / 0xFFFF)
+.upper 
     init r3 0xffff         // r3 = 0xFFFF = 65535 (last address of 0xF000-sized RAM)
     init r4 99999          // r4 = test value
     store r4 r3            // RAM[65535] = 99999
     load r3 r5             // r5 = RAM[65535] -> expect r5 = 99999
+    ret
 
 // 3. Verify isolation between DataMemory (4095) and RAM (4096)
+.verify
     init r6 0x0fff          // r6 = 0x0FFF = 4095 (last address of DataMemory)
     init r7 777            // r7 = distinct value for DataMemory
     store r7 r6            // DataMemory[4095] = 777
     load r6 r8             // r8 = DataMemory[4095] -> expect r8 = 777
     load r0 r9             // r9 = RAM[4096] -> expect r9 = 12345 (not overwritten)
+    ret
+
 
 // 4. Loop test: write and read back 5 sequential words in RAM (4100..4104)
+.Loop
     init r10 4100          // r10 = base RAM pointer
     init r11 10            // r11 = starting value to store
     init r12 1             // r12 = increment step
@@ -44,6 +51,14 @@ init r13 5             // reset counter to 5
     sub r13 r12 r13        // r13--
     jz .done
     jump .read_loop
+
+
+//entry point: runtime starts the line after .start
+.start
+    call .lower
+    call .upper
+    call .verify
+    jump .loop
 
 .done
 halt

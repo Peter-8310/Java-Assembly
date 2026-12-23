@@ -1,0 +1,82 @@
+// SATA register addresses
+.init
+    init r0 0x10000 // DATA
+    init r1 0x10001 // ADDRESS
+    init r2 0x10002 // COMMAND
+    init r3 0x10003 // STATUS
+    ret
+
+//Basic I/O: read/write word 0
+.test1
+    init r4 123
+    init r5 0
+    init r6 1
+    store r4 r0 //123 -> data 
+    store r5 r1 //0 -> address
+    store r6 r2 // write -> command
+
+    init r6 0
+    store r6 r2 //read -> command
+    load r0 r4 //log r4, expect to be 123
+    ret
+
+//Basic I/O: read/write word 1
+.test2
+    init r7 365
+    init r8 1
+    init r9 1
+    store r7 r0 // 365 -> data
+    store r8 r1 // 10 -> address
+    store r9 r2 // write -> command
+
+    init r9 0
+    store r9 r2 // read -> command 
+    load r0 r7 //log r7, expect to be 365
+    ret
+
+//Write 1711 to word 2, overwrite it with 8310, and read word 2
+.test3
+    init r10 1711
+    init r11 2
+    init r12 1
+    store r10 r0 // 1711 -> data
+    store r11 r1 // 5 -> address
+    store r12 r2 // write -> command 
+    
+    //Overwrite
+    init r10 8310
+    init r12 1
+    store r10 r0 // 8310 -> data
+    store r12 r2 // write -> command
+
+    //read
+    init r12 0
+    store r12 r2 // read -> command
+    load r0 r10 // log r10, expect to be 8310
+    ret
+
+//Write the next 17 words with the 2010
+.test4
+    init r13 2010
+    init r14 3
+    init r15 1
+    init r16 20
+.writeloop
+    store r13 r0 // 2010 -> data
+    store r14 r1 // some value at r14 -> address
+    store r15 r2 // write -> command
+    add r14 r15 r14
+    sub r14 r16 r17
+    jn writeloop
+    init r15 0
+    store r15 r2
+    load r0 r17 // log r17, expect to be 2010
+    ret
+
+.start
+    call init    
+    call test1    
+    call test2
+    call test3
+    call test4
+    halt
