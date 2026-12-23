@@ -14,16 +14,68 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
 
+/**
+ * Base type for executable instructions supported by the processor.
+ * <p>
+ * Each instruction implements the execution overload appropriate to its
+ * instruction category. An instruction may reject overloads that do not apply
+ * to it.
+ */
 public abstract class Instruction{
 
+    /**
+     * Creates an instruction base instance for a concrete instruction
+     * implementation.
+     */
+    public Instruction() {}
+
+    /**
+     * Executes this instruction using the ALU and register-file interface.
+     *
+     * @param arithmeticLogicUnit the ALU available to the instruction
+     * @param registerFile the register file available to the instruction
+     */
     public abstract void execute(ArithmeticLogicUnit arithmeticLogicUnit, RegisterFile registerFile);
+
+    /**
+     * Executes this instruction using the register-file and memory-bus
+     * interface.
+     *
+     * @param registerFile the register file available to the instruction
+     * @param memoryBus the memory bus available to the instruction
+     */
     public abstract void execute(RegisterFile registerFile, BusDevice memoryBus);
+
+    /**
+     * Executes this instruction using the control-flow interface.
+     *
+     * @param programCounter the program counter available to the instruction
+     * @param callStack the call stack available to the instruction
+     * @param ArithmeticLogicUnit the ALU available to the instruction
+     */
     public abstract void execute(ProgramCounter programCounter, CallStack callStack, ArithmeticLogicUnit ArithmeticLogicUnit);
 
+    /**
+     * Parses an assembly instruction without resolving symbolic labels.
+     *
+     * @param line the assembly instruction text
+     * @return the instruction represented by {@code line}
+     * @throws IllegalArgumentException if the operator or operands are invalid
+     */
     public static Instruction fromString(String line){
         return fromString(line, Collections.emptyMap());
     }
 
+    /**
+     * Parses an assembly instruction, resolving symbolic control-flow labels
+     * with the supplied map.
+     *
+     * @param line the assembly instruction text
+     * @param labels a mapping from label names to instruction addresses
+     * @return the instruction represented by {@code line}
+     * @throws IllegalArgumentException if the operator, operands, or referenced
+     *         label are invalid
+     */
     public static Instruction fromString(String line, Map<String, Integer> labels){
         // wth is this line bro 😭
         line = line.replaceAll("[;\\s]+$", "").trim().toLowerCase();
@@ -111,6 +163,11 @@ public abstract class Instruction{
         }
     }
 
+    /**
+     * Returns a readable representation of this instruction.
+     *
+     * @return a string representation of this instruction
+     */
     @Override
     public abstract String toString();
 
