@@ -39,16 +39,6 @@ public class CentralProcessingUnit {
         memoryBus.map(0x10004, 2, keyboard);
         memoryBus.map(0x10006, 1, rng);
 
-        //Keyboard logger for now
-        //TODO: pair with the screen peripheral 
-        javax.swing.JFrame kbdFrame = new javax.swing.JFrame("Virtual Keyboard Input");
-        kbdFrame.setSize(300, 120);
-        kbdFrame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-        kbdFrame.addKeyListener(keyboard);
-        kbdFrame.setFocusable(true);
-        kbdFrame.setVisible(true);
-        kbdFrame.requestFocusInWindow();
-
         controlUnit = new ControlUnit(arithmeticLogicUnit, registerFile, memoryBus, instructionMemory, programCounter, callStack);
     }
 
