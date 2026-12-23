@@ -1,0 +1,17 @@
+// inititializes all registers 1 to 4 to 0; and r0 to the address of the rng peripheral
+.setup
+    init r0 0x10006
+    init r1 0
+    init r2 0
+    init r3 0
+    init r4 0
+    ret
+
+.start
+    call setup
+    load r0 r1
+    load r0 r2
+    load r0 r3
+    load r0 r4
+    //log registers 1 to 4; expect all of them to be a random value
+    halt

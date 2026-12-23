@@ -47,7 +47,6 @@ public class Keyboard extends KeyAdapter implements BusDevice{
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyChar() != KeyEvent.CHAR_UNDEFINED ? (int) e.getKeyChar() : e.getKeyCode(); // Fallback for arrows, F-keys, etc.
-        System.out.println(code);
         if (keyBuffer.size() < 16) {
             keyBuffer.offer(code & 0xFFFF);
         }

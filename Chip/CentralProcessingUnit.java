@@ -4,6 +4,7 @@ import Instructions.Instruction;
 import MemoryMappedComponents.Bus;
 import MemoryMappedComponents.SerialAdvancedTechnologyAttachment;
 import Peripherals.Keyboard;
+import Peripherals.RandomNumberGenerator;
 import java.nio.file.Paths;
 
 public class CentralProcessingUnit {
@@ -28,6 +29,7 @@ public class CentralProcessingUnit {
 
         RandomAccessMemory randomAccessMemory = new RandomAccessMemory(0xF000);
         SerialAdvancedTechnologyAttachment sata = new SerialAdvancedTechnologyAttachment(4, disk);
+        RandomNumberGenerator rng = new RandomNumberGenerator();
         Keyboard keyboard = new Keyboard();
 
         memoryBus = new Bus();
@@ -35,6 +37,7 @@ public class CentralProcessingUnit {
         memoryBus.map(4096, 0xF000, randomAccessMemory);
         memoryBus.map(0x10000, 4, sata);
         memoryBus.map(0x10004, 2, keyboard);
+        memoryBus.map(0x10006, 1, rng);
 
         //Keyboard logger for now
         //TODO: pair with the screen peripheral 

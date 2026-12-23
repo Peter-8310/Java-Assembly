@@ -38,7 +38,7 @@ public class JavaAssembly {
         log("Running instructions");
         cpu.run();
         log("File "+ path + " ran successfully! logging registers");
-        cpu.debugRegisters(4, 5, 10, 11);
+        cpu.debugRegisters(1, 2, 3, 4);
     }
 
     public static void log(Object message){
