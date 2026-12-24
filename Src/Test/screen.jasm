@@ -1,0 +1,514 @@
+.draw_line
+    store r9 r0
+    store r10 r1
+    store r8 r2
+    store r11 r4
+    store r12 r5
+    store r6 r3
+    ret
+
+.draw_pixel
+    store r9 r0
+    store r10 r1
+    store r8 r2
+    store r7 r3
+    ret
+
+.fill_scanline
+    store r16 r0
+    store r17 r1
+    store r8 r2
+    move r18 r20
+.fill_scanline_pixels
+    store r7 r3
+    sub r20 r14 r20
+    jz .fill_scanline_done
+    jump .fill_scanline_pixels
+.fill_scanline_done
+    ret
+
+.fill_one_row
+    call .fill_scanline
+    add r17 r14 r17
+    sub r16 r14 r16
+    add r18 r22 r18
+    ret
+
+.fill_two_rows
+    call .fill_scanline
+    add r17 r14 r17
+    call .fill_scanline
+    add r17 r14 r17
+    sub r16 r14 r16
+    add r18 r22 r18
+    ret
+
+.repeat_one_row
+.repeat_one_row_loop
+    call .fill_one_row
+    sub r25 r14 r25
+    jz .repeat_one_row_done
+    jump .repeat_one_row_loop
+.repeat_one_row_done
+    ret
+
+.repeat_two_rows
+.repeat_two_rows_loop
+    call .fill_two_rows
+    sub r25 r14 r25
+    jz .repeat_two_rows_done
+    jump .repeat_two_rows_loop
+.repeat_two_rows_done
+    ret
+
+.fill_tree
+    init r8 -16744448
+    init r22 2
+    init r16 960
+    init r17 175
+    init r18 1
+    init r19 5
+.tier_one_group
+    init r25 11
+    call .repeat_two_rows
+    init r25 21
+    call .repeat_one_row
+    sub r19 r14 r19
+    jz .tier_one_done
+    jump .tier_one_group
+.tier_one_done
+    call .fill_scanline
+
+    init r16 960
+    init r17 280
+    init r18 1
+    init r19 5
+.tier_two_group
+    init r25 5
+    call .repeat_two_rows
+    init r25 47
+    call .repeat_one_row
+    sub r19 r14 r19
+    jz .tier_two_done
+    jump .tier_two_group
+.tier_two_done
+    call .fill_scanline
+
+    init r16 960
+    init r17 390
+    init r18 1
+    init r19 10
+.tier_three_group
+    init r25 1
+    call .repeat_two_rows
+    init r25 35
+    call .repeat_one_row
+    sub r19 r14 r19
+    jz .tree_filled
+    jump .tier_three_group
+.tree_filled
+    call .fill_scanline
+    ret
+
+.fill_star_span
+    call .fill_scanline
+    add r17 r14 r17
+    sub r19 r14 r19
+    jz .fill_star_span_done
+    jump .fill_star_span
+.fill_star_span_done
+    ret
+
+.fill_star
+    init r8 -10496
+    init r17 50
+    init r16 960
+    init r18 1
+    init r19 3
+    call .fill_star_span
+    init r17 53
+    init r16 959
+    init r18 3
+    init r19 3
+    call .fill_star_span
+    init r17 56
+    init r16 958
+    init r18 5
+    init r19 3
+    call .fill_star_span
+    init r17 59
+    init r16 957
+    init r18 7
+    init r19 3
+    call .fill_star_span
+    init r17 62
+    init r16 956
+    init r18 9
+    init r19 3
+    call .fill_star_span
+    init r17 65
+    init r16 955
+    init r18 11
+    init r19 3
+    call .fill_star_span
+    init r17 68
+    init r16 954
+    init r18 13
+    init r19 3
+    call .fill_star_span
+    init r17 71
+    init r16 953
+    init r18 15
+    init r19 3
+    call .fill_star_span
+    init r17 74
+    init r16 952
+    init r18 17
+    init r19 3
+    call .fill_star_span
+    init r17 77
+    init r16 951
+    init r18 19
+    init r19 3
+    call .fill_star_span
+    init r17 80
+    init r16 950
+    init r18 21
+    init r19 3
+    call .fill_star_span
+    init r17 83
+    init r16 950
+    init r18 21
+    init r19 1
+    call .fill_star_span
+    init r17 84
+    init r16 912
+    init r18 97
+    init r19 1
+    call .fill_star_span
+    init r17 85
+    init r16 914
+    init r18 93
+    init r19 2
+    call .fill_star_span
+    init r17 87
+    init r16 918
+    init r18 85
+    init r19 3
+    call .fill_star_span
+    init r17 90
+    init r16 922
+    init r18 77
+    init r19 3
+    call .fill_star_span
+    init r17 93
+    init r16 926
+    init r18 69
+    init r19 3
+    call .fill_star_span
+    init r17 96
+    init r16 930
+    init r18 61
+    init r19 3
+    call .fill_star_span
+    init r17 99
+    init r16 934
+    init r18 53
+    init r19 3
+    call .fill_star_span
+    init r17 102
+    init r16 938
+    init r18 45
+    init r19 3
+    call .fill_star_span
+    init r17 105
+    init r16 941
+    init r18 39
+    init r19 1
+    call .fill_star_span
+    init r17 106
+    init r16 942
+    init r18 37
+    init r19 3
+    call .fill_star_span
+    init r17 109
+    init r16 941
+    init r18 39
+    init r19 3
+    call .fill_star_span
+    init r17 112
+    init r16 940
+    init r18 41
+    init r19 3
+    call .fill_star_span
+    init r17 115
+    init r16 939
+    init r18 43
+    init r19 3
+    call .fill_star_span
+    init r17 118
+    init r16 939
+    init r18 43
+    init r19 1
+    call .fill_star_span
+    init r17 119
+    init r16 938
+    init r18 45
+    init r19 1
+    call .fill_star_span
+    init r17 120
+    init r16 962
+    init r18 21
+    init r19 2
+    call .fill_star_span
+    init r17 120
+    init r16 938
+    init r18 21
+    init r19 2
+    call .fill_star_span
+    init r17 122
+    init r16 937
+    init r18 18
+    init r19 3
+    call .fill_star_span
+    init r17 122
+    init r16 966
+    init r18 18
+    init r19 3
+    call .fill_star_span
+    init r17 125
+    init r16 936
+    init r18 15
+    init r19 3
+    call .fill_star_span
+    init r17 125
+    init r16 970
+    init r18 15
+    init r19 3
+    call .fill_star_span
+    init r17 128
+    init r16 935
+    init r18 12
+    init r19 3
+    call .fill_star_span
+    init r17 128
+    init r16 974
+    init r18 12
+    init r19 3
+    call .fill_star_span
+    init r17 131
+    init r16 934
+    init r18 9
+    init r19 3
+    call .fill_star_span
+    init r17 131
+    init r16 978
+    init r18 9
+    init r19 3
+    call .fill_star_span
+    init r17 134
+    init r16 933
+    init r18 5
+    init r19 3
+    call .fill_star_span
+    init r17 134
+    init r16 983
+    init r18 5
+    init r19 3
+    call .fill_star_span
+    init r17 137
+    init r16 932
+    init r18 2
+    init r19 3
+    call .fill_star_span
+    init r17 137
+    init r16 987
+    init r18 2
+    init r19 3
+    call .fill_star_span
+    init r17 140
+    init r16 931
+    init r18 1
+    init r19 1
+    call .fill_star_span
+    init r17 140
+    init r16 989
+    init r18 1
+    init r19 1
+    call .fill_star_span
+    ret
+
+.fill_trunk
+    init r8 -7654381
+    init r16 901
+    init r17 761
+    init r18 119
+    init r19 159
+.trunk_row
+    store r16 r0
+    store r17 r1
+    store r8 r2
+    move r18 r20
+.trunk_pixels
+    store r7 r3
+    sub r20 r14 r20
+    jz .trunk_row_done
+    jump .trunk_pixels
+.trunk_row_done
+    add r17 r14 r17
+    sub r19 r14 r19
+    jz .trunk_filled
+    jump .trunk_row
+.trunk_filled
+    ret
+
+.start
+    // Display registers: X=0x10007, Y=0x10008, COLOR=0x10009, DRAW=0x1000A
+    // FLUSH=0x1000B, AUTO_INC=0x1000E, X1=0x1000F, Y1=0x10010
+    init r0 0x10007
+    init r1 0x10008
+    init r2 0x10009
+    init r3 0x1000A
+    init r4 0x1000F
+    init r5 0x10010
+    init r6 2
+    init r7 1
+    init r13 0x1000B
+    init r14 1
+    init r15 0x1000E
+    store r14 r15
+    call .fill_tree
+    call .fill_trunk
+    call .fill_star
+    init r23 0
+    store r23 r15
+
+    // Bright gold pentagram outline
+    init r8 -256
+    init r9 960
+    init r10 50
+    init r11 989
+    init r12 140
+    call .draw_line
+    init r9 989
+    init r10 140
+    init r11 912
+    init r12 84
+    call .draw_line
+    init r9 912
+    init r10 84
+    init r11 1008
+    init r12 84
+    call .draw_line
+    init r9 1008
+    init r10 84
+    init r11 931
+    init r12 140
+    call .draw_line
+    init r9 931
+    init r10 140
+    init r11 960
+    init r12 50
+    call .draw_line
+
+    // Bright green, three-tier tree outline
+    init r8 -16711936
+    init r9 960
+    init r10 175
+    init r11 800
+    init r12 390
+    call .draw_line
+    init r9 800
+    init r10 390
+    init r11 1120
+    call .draw_line
+    init r9 1120
+    init r10 390
+    init r11 960
+    init r12 175
+    call .draw_line
+
+    init r9 960
+    init r10 280
+    init r11 700
+    init r12 565
+    call .draw_line
+    init r9 700
+    init r10 565
+    init r11 1220
+    call .draw_line
+    init r9 1220
+    init r10 565
+    init r11 960
+    init r12 280
+    call .draw_line
+
+    init r9 960
+    init r10 390
+    init r11 600
+    init r12 760
+    call .draw_line
+    init r9 600
+    init r10 760
+    init r11 1320
+    call .draw_line
+    init r9 1320
+    init r10 760
+    init r11 960
+    init r12 390
+    call .draw_line
+
+    // Brown trunk
+    init r8 -7654381
+    init r9 900
+    init r10 760
+    init r11 1020
+    init r12 760
+    call .draw_line
+    init r9 1020
+    init r10 760
+    init r11 1020
+    init r12 920
+    call .draw_line
+    init r9 1020
+    init r10 920
+    init r11 900
+    init r12 920
+    call .draw_line
+    init r9 900
+    init r10 920
+    init r11 900
+    init r12 760
+    call .draw_line
+
+    // Red and blue ornaments
+    init r8 -65536
+    init r9 960
+    init r10 320
+    call .draw_pixel
+    init r9 850
+    init r10 420
+    call .draw_pixel
+    init r9 1050
+    init r10 470
+    call .draw_pixel
+    init r9 800
+    init r10 625
+    call .draw_pixel
+    init r9 1120
+    init r10 650
+    call .draw_pixel
+
+    init r8 -16776961
+    init r9 1040
+    init r10 350
+    call .draw_pixel
+    init r9 900
+    init r10 520
+    call .draw_pixel
+    init r9 1000
+    init r10 600
+    call .draw_pixel
+
+    store r14 r13
+    halt

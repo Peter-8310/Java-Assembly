@@ -17,6 +17,9 @@ public class Keyboard extends KeyAdapter implements BusDevice{
     private int latchedKey = 0;
     private boolean hasLatchedKey = false;
 
+    public Keyboard(){
+    }
+
     @Override
     public int getReadData() {
         switch (readAddress) {
@@ -83,7 +86,7 @@ public class Keyboard extends KeyAdapter implements BusDevice{
     }
 
     private void validateAddress(int address){
-        if (address != 0 || address != 1){
+        if (address != 0 && address != 1){
             throw new IllegalArgumentException("Keyboard fault: invalid address");
         }
     }

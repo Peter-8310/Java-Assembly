@@ -1,4 +1,3 @@
-import Chip.CentralProcessingUnit;
 import Instructions.Instruction;
 import Misc.Parser;
 import java.io.File;
@@ -32,13 +31,13 @@ public class JavaAssembly {
         }
     
         int entryPoint = labels.get("start");
-        CentralProcessingUnit cpu = new CentralProcessingUnit(entryPoint);
+        ComputerArchitechture computer = new ComputerArchitechture(entryPoint);
         Instruction[] arrayInstructions = instructions.toArray(Instruction[]::new);
-        cpu.loadInstructionsIntoMemory(arrayInstructions);
+        computer.loadInstructionsIntoMemory(arrayInstructions);
         log("Running instructions");
-        cpu.run();
+        computer.run();
         log("File "+ path + " ran successfully! logging registers");
-        cpu.debugRegisters(1, 2, 3, 4);
+        computer.debugRegisters(1, 2, 3, 4);
     }
 
     public static void log(Object message){
