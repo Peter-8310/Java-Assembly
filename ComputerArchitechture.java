@@ -46,7 +46,7 @@ public class ComputerArchitechture {
             frame.add(screen);
             frame.pack();
             frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
+            frame.setVisible(false);
         });
     }
 

@@ -8,11 +8,10 @@ import javax.swing.*;
 public class Screen extends JPanel implements VideoDisplay {
 
     private final DisplayDriver driver;
-    private volatile boolean poweredOn;
+    private volatile boolean poweredOn = false;
 
     public Screen(DisplayDriver driver, double scale) {
         this.driver = driver;
-        this.poweredOn = true;
 
         int scaledWidth = (int) (driver.getBufferedImage().getWidth() * scale);
         int scaledHeight = (int) (driver.getBufferedImage().getHeight() * scale);
@@ -37,6 +36,7 @@ public class Screen extends JPanel implements VideoDisplay {
 
     @Override
     public void on() {
+        poweredOn = true;
         SwingUtilities.invokeLater(() -> {
             Window window = SwingUtilities.getWindowAncestor(this);
             if (window != null) {
@@ -48,6 +48,7 @@ public class Screen extends JPanel implements VideoDisplay {
 
     @Override
     public void off() {
+        poweredOn = false;
         SwingUtilities.invokeLater(() -> {
             Window window = SwingUtilities.getWindowAncestor(this);
             if (window != null) {

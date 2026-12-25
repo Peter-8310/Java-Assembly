@@ -35,7 +35,9 @@ public class DisplayDriver implements BusDevice {
     private boolean writeEnable;
     private int readAddress;
 
-    private VideoDisplay connectedMonitor;
+    private final Object monitorLock = new Object();
+    private volatile VideoDisplay connectedMonitor;
+    private volatile int status;
 
     public DisplayDriver() {
         this.frameBuffer = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
@@ -111,11 +113,21 @@ public class DisplayDriver implements BusDevice {
                 }
             }
             case STATUS -> {
-                if (dataIn == 1){
+                setStatus(dataIn == 1 ? 1 : 0);
+            }
+        }
+    }
+
+    private void setStatus(int value) {
+        synchronized (monitorLock) {
+            status = value;
+            dataLines[STATUS] = value;
+            if (connectedMonitor != null) {
+                if (status == 1) {
                     connectedMonitor.on();
-                } else if (dataIn == 0) {
+                } else {
                     connectedMonitor.off();
-                } 
+                }
             }
         }
     }
@@ -167,11 +179,21 @@ public class DisplayDriver implements BusDevice {
 
     @Override
     public int getReadData() {
-        return isValidAddress(readAddress) ? dataLines[readAddress] : 0;
+        if (!isValidAddress(readAddress)) {
+            return 0;
+        }
+        return readAddress == STATUS ? status : dataLines[readAddress];
     }
 
     public void connectMonitor(VideoDisplay monitor){
-        this.connectedMonitor = monitor;
+        synchronized (monitorLock) {
+            connectedMonitor = monitor;
+            if (status == 1) {
+                monitor.on();
+            } else {
+                monitor.off();
+            }
+        }
     }
 
     public BufferedImage getBufferedImage() {
